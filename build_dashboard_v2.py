@@ -11,8 +11,8 @@ BASE = pathlib.Path(__file__).parent
 
 # --- extract inline plotly.js from v1 dashboard -----------------------------
 v1 = (BASE / "dashboard.html").read_text(encoding="utf-8")
-plotly_js = re.findall(r"<script[^>]*>(.*?)</script>", v1, re.S)[1]
-assert "plotly.js" in plotly_js[:200]
+plotly_js = next(s for s in re.findall(r"<script[^>]*>(.*?)</script>", v1, re.S)
+                 if "plotly.js" in s[:200])
 
 # --- load and encode data ----------------------------------------------------
 CATS = {
@@ -233,12 +233,14 @@ function update(){
 
   const bar = (id, fieldArr, labels, color)=>{
     const r = rateBy(fieldArr, labels);
+    const vals = r.y.filter(v=> v!==null);
+    const ymax = vals.length ? Math.min(100, Math.max(...vals)*1.25) : 100;
     Plotly.react(id, [{type:"bar", x:r.x,
       y:r.y.map(v=> v===null ? null : +v.toFixed(1)),
       marker:{color}, text:r.y.map(v=> v===null ? "no data" : v.toFixed(1)+"%"),
       textposition:"outside", cliponaxis:false,
       hovertemplate:"%{x}<br>churn rate %{y:.1f}%<extra></extra>"}],
-      {...LAY, height:250, yaxis:{...LAY.yaxis, title:"churn %", range:[0,55]}}, CFG);
+      {...LAY, height:250, yaxis:{...LAY.yaxis, title:"churn %", range:[0,ymax]}}, CFG);
   };
   bar("cContract", D.contract, CATS.contract, "#0f6cbd");
   bar("cInternet", D.internet, CATS.internet, "#8764b8");

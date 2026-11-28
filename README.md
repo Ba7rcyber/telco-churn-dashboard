@@ -9,6 +9,10 @@ This is a learning project built on a real public dataset. Every figure is compu
 - Source: IBM Telco Customer Churn sample dataset (public), mirrored at https://github.com/IBM/telco-customer-churn-on-icp4d
 - The raw CSV is included in this repo as `telco_customer_churn.csv` (7,043 rows, 21 columns: demographics, services, contract, billing, churn label)
 
+## Live demo
+
+https://ba7rcyber.github.io/telco-churn-dashboard/dashboard.html (hosted with GitHub Pages)
+
 ## The dashboard
 
 `dashboard.html` is a self-contained, Power BI-style interactive report (no server needed - open it in any browser). The whole dataset is embedded in the page, and a filter pane with slicers - contract, internet service, payment method, senior citizen and a tenure range - recomputes every KPI card and chart live in the browser:
