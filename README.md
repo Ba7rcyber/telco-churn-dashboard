@@ -11,14 +11,15 @@ This is a learning project built on a real public dataset. Every figure is compu
 
 ## The dashboard
 
-`dashboard.html` is a self-contained interactive report (no server needed - open it in any browser). It has five KPI cards and six interactive charts:
+`dashboard.html` is a self-contained, Power BI-style interactive report (no server needed - open it in any browser). The whole dataset is embedded in the page, and a filter pane with slicers - contract, internet service, payment method, senior citizen and a tenure range - recomputes every KPI card and chart live in the browser:
 
-- KPI cards: customers, overall churn rate, average monthly charges, average tenure, monthly revenue at risk
+- KPI cards: customers, churn rate, monthly revenue at risk, average tenure
+- Churn distribution donut
+- Churn rate by tenure band
 - Churn rate by contract type
 - Churn rate by internet service
 - Churn rate by payment method
-- Churn rate by tenure band
-- Churn rate by dependents
+- Churn rate by tech support
 - Monthly charges distribution, churned vs retained
 
 ![Dashboard charts](dashboard_charts_check.png)
@@ -37,7 +38,8 @@ This is a learning project built on a real public dataset. Every figure is compu
 ## Repo contents
 
 - `dashboard.html` - the interactive dashboard (self-contained, plotly.js embedded)
-- `build_dashboard.py` - reproducible build: parses the CSV, rebuilds `churn.db`, regenerates `dashboard.html` and prints all metrics
+- `build_dashboard.py` - reproducible build: parses the CSV, rebuilds `churn.db` and prints all metrics
+- `build_dashboard_v2.py` - generates the interactive `dashboard.html` (embeds plotly.js, the dataset and the slicer logic)
 - `queries.sql` - the SQL behind the KPIs and charts (7 queries against `churn.db`)
 - `telco_customer_churn.csv` - raw dataset
 - `dashboard_charts_check.png` - static render of the main charts
@@ -47,7 +49,8 @@ This is a learning project built on a real public dataset. Every figure is compu
 
 ```bash
 pip install pandas plotly
-python3 build_dashboard.py   # rebuilds churn.db and dashboard.html, prints key metrics
+python3 build_dashboard.py    # rebuilds churn.db, prints key metrics
+python3 build_dashboard_v2.py # regenerates dashboard.html (needs the plotly bundle from an existing dashboard.html or plotly installed)
 ```
 
 ## Tools
